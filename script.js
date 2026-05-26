@@ -34,6 +34,65 @@ window.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  const faqItems = document.querySelectorAll(".faq-item");
+  const closeFaqItem = (item) => {
+    const question = item.querySelector(".faq-question");
+    const answer = item.querySelector(".faq-answer");
+
+    if (!answer) {
+      return;
+    }
+
+    item.classList.remove("is-open");
+    question?.setAttribute("aria-expanded", "false");
+    answer.style.height = `${answer.scrollHeight}px`;
+
+    requestAnimationFrame(() => {
+      answer.style.height = "0px";
+    });
+  };
+
+  faqItems.forEach((item) => {
+    const question = item.querySelector(".faq-question");
+    const answer = item.querySelector(".faq-answer");
+
+    if (!question || !answer) {
+      return;
+    }
+
+    question.addEventListener("click", () => {
+      const shouldOpen = !item.classList.contains("is-open");
+
+      faqItems.forEach((otherItem) => {
+        if (otherItem.classList.contains("is-open")) {
+          closeFaqItem(otherItem);
+        }
+      });
+
+      if (shouldOpen) {
+        item.classList.add("is-open");
+        question.setAttribute("aria-expanded", "true");
+        answer.style.height = `${answer.scrollHeight}px`;
+      }
+    });
+
+    answer.addEventListener("transitionend", () => {
+      if (item.classList.contains("is-open")) {
+        answer.style.height = "auto";
+      }
+    });
+  });
+
+  window.addEventListener("resize", () => {
+    faqItems.forEach((item) => {
+      const answer = item.querySelector(".faq-answer");
+
+      if (answer && item.classList.contains("is-open")) {
+        answer.style.height = "auto";
+      }
+    });
+  });
+
   if (!window.Swiper) {
     return;
   }
