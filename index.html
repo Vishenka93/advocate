@@ -17,6 +17,8 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <link rel="stylesheet" href="styles.css" />
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
     <script src="script.js" defer></script>
   </head>
   <body>
@@ -27,6 +29,8 @@
       </a>
       <nav class="nav" aria-label="Основна навігація">
         <a href="#expertise">Практики</a>
+        <a href="#situations">Ситуації</a>
+        <a href="#workflow">Етапи</a>
         <a href="#approach">Підхід</a>
         <a href="#cases">Кейси</a>
         <a href="#faq">FAQ</a>
@@ -70,6 +74,98 @@
       <section class="section intro">
         <div class="section-kicker">Юридична позиція має працювати ще до суду</div>
         <h2>Кожна справа починається з точної оцінки ризиків, доказів і переговорного сценарію.</h2>
+      </section>
+
+      <section class="section situations" id="situations">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Ситуації</p>
+            <h2>Ваша ситуація — наше рішення</h2>
+          </div>
+        </div>
+        <div class="situation-grid" aria-label="Юридичні ситуації">
+          <a class="situation-card situation-card-accident" href="#contact">
+            <span>01</span>
+            <h3>ДТП</h3>
+            <p>Відшкодування, спори зі страховими, захист водія або потерпілої сторони.</p>
+            <small>До консультації</small>
+          </a>
+          <a class="situation-card situation-card-family" href="#contact">
+            <span>02</span>
+            <h3>Сімейне право</h3>
+            <p>Розлучення, поділ майна, аліменти, порядок спілкування з дитиною.</p>
+            <small>До консультації</small>
+          </a>
+          <a class="situation-card situation-card-military" href="#contact">
+            <span>03</span>
+            <h3>Військові питання</h3>
+            <p>Консультації щодо документів, відстрочок, оскаржень і супроводу процедур.</p>
+            <small>До консультації</small>
+          </a>
+          <a class="situation-card situation-card-property" href="#contact">
+            <span>04</span>
+            <h3>Нерухомість</h3>
+            <p>Угоди, спадщина, право власності, конфлікти з орендарями або забудовниками.</p>
+            <small>До консультації</small>
+          </a>
+          <a class="situation-card situation-card-business" href="#contact">
+            <span>05</span>
+            <h3>Бізнес</h3>
+            <p>Договори, борги, корпоративні конфлікти, переговори та судовий захист.</p>
+            <small>До консультації</small>
+          </a>
+        </div>
+      </section>
+
+      <section class="section workflow" id="workflow">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Таймлайн роботи</p>
+            <h2>Як працює співпраця</h2>
+          </div>
+        </div>
+        <div class="work-timeline" aria-label="Етапи співпраці">
+          <article class="timeline-step">
+            <span class="timeline-dot"></span>
+            <div>
+              <span>01</span>
+              <h3>Консультація</h3>
+              <p>Фіксуємо ситуацію, терміни, документи та критичні ризики.</p>
+            </div>
+          </article>
+          <article class="timeline-step">
+            <span class="timeline-dot"></span>
+            <div>
+              <span>02</span>
+              <h3>Аналіз справи</h3>
+              <p>Перевіряємо докази, слабкі місця опонента і процесуальні можливості.</p>
+            </div>
+          </article>
+          <article class="timeline-step">
+            <span class="timeline-dot"></span>
+            <div>
+              <span>03</span>
+              <h3>Стратегія</h3>
+              <p>Обираємо сценарій: переговори, претензійна робота, суд або змішаний підхід.</p>
+            </div>
+          </article>
+          <article class="timeline-step">
+            <span class="timeline-dot"></span>
+            <div>
+              <span>04</span>
+              <h3>Захист</h3>
+              <p>Готуємо позицію, документи, комунікацію та супровід на кожному етапі.</p>
+            </div>
+          </article>
+          <article class="timeline-step">
+            <span class="timeline-dot"></span>
+            <div>
+              <span>05</span>
+              <h3>Результат</h3>
+              <p>Закріплюємо домовленості, рішення або процесуальний результат.</p>
+            </div>
+          </article>
+        </div>
       </section>
 
       <section class="expertise" id="expertise">
@@ -263,7 +359,7 @@
               </span>
               <span>
                 <strong>м. Дніпро, вул. Гоголя, 17-А</strong>
-                
+                <small>Натисніть, щоб показати на карті</small>
               </span>
             </button>
             <button
@@ -280,7 +376,7 @@
               </span>
               <span>
                 <strong>смт Магдалинівка, Дніпропетровська область</strong>
-                
+                <small>Натисніть, щоб показати на карті</small>
               </span>
             </button>
           </div>
