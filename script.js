@@ -3,7 +3,7 @@ window.addEventListener("DOMContentLoaded", () => {
     dnipro: {
       title: "Карта офісу в Дніпрі",
       mapUrl:
-        "https://www.google.com/maps?q=%D0%94%D0%BD%D1%96%D0%BF%D1%80%D0%BE%2C%20%D0%93%D0%BE%D0%B3%D0%BE%D0%BB%D1%8F%2017-%D0%90&output=embed",
+        "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2049.9334269645037!2d35.07983041960348!3d48.53365142958439!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40d959e4d46aeb89%3A0x61453dbb1d54da96!2z0JDQtNCy0L7QutCw0YIg0KPQu9GP0L3QsCDQltC40LLQvtCz0LvRj9C00L7QstCw!5e1!3m2!1sru!2sua!4v1781177637940!5m2!1sru!2sua",
     },
     magdalynivka: {
       title: "Карта офісу в Магдалинівці",
@@ -31,65 +31,6 @@ window.addEventListener("DOMContentLoaded", () => {
         item.classList.toggle("is-active", isActive);
         item.setAttribute("aria-pressed", String(isActive));
       });
-    });
-  });
-
-  const faqItems = document.querySelectorAll(".faq-item");
-  const closeFaqItem = (item) => {
-    const question = item.querySelector(".faq-question");
-    const answer = item.querySelector(".faq-answer");
-
-    if (!answer) {
-      return;
-    }
-
-    item.classList.remove("is-open");
-    question?.setAttribute("aria-expanded", "false");
-    answer.style.height = `${answer.scrollHeight}px`;
-
-    requestAnimationFrame(() => {
-      answer.style.height = "0px";
-    });
-  };
-
-  faqItems.forEach((item) => {
-    const question = item.querySelector(".faq-question");
-    const answer = item.querySelector(".faq-answer");
-
-    if (!question || !answer) {
-      return;
-    }
-
-    question.addEventListener("click", () => {
-      const shouldOpen = !item.classList.contains("is-open");
-
-      faqItems.forEach((otherItem) => {
-        if (otherItem.classList.contains("is-open")) {
-          closeFaqItem(otherItem);
-        }
-      });
-
-      if (shouldOpen) {
-        item.classList.add("is-open");
-        question.setAttribute("aria-expanded", "true");
-        answer.style.height = `${answer.scrollHeight}px`;
-      }
-    });
-
-    answer.addEventListener("transitionend", () => {
-      if (item.classList.contains("is-open")) {
-        answer.style.height = "auto";
-      }
-    });
-  });
-
-  window.addEventListener("resize", () => {
-    faqItems.forEach((item) => {
-      const answer = item.querySelector(".faq-answer");
-
-      if (answer && item.classList.contains("is-open")) {
-        answer.style.height = "auto";
-      }
     });
   });
 
@@ -166,7 +107,7 @@ window.addEventListener("DOMContentLoaded", () => {
     });
 
     gsap.utils
-      .toArray(".situation-card, .service-card, .step, .case-list article, .faq-item, .contact-item, .contact-map")
+      .toArray(".situation-card, .step, .contact-item, .contact-map")
       .forEach((item, index) => {
         gsap.from(item, {
           autoAlpha: 0,
@@ -199,35 +140,4 @@ window.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  if (!window.Swiper) {
-    return;
-  }
-
-  new Swiper(".practice-slider", {
-    loop: true,
-    grabCursor: true,
-    keyboard: {
-      enabled: true,
-    },
-    slidesPerView: 1,
-    spaceBetween: 14,
-    navigation: {
-      prevEl: ".expertise-prev",
-      nextEl: ".expertise-next",
-    },
-    pagination: {
-      el: ".expertise-pagination",
-      clickable: true,
-      bulletClass: "slider-dot",
-      bulletActiveClass: "is-active",
-    },
-    breakpoints: {
-      641: {
-        slidesPerView: 2,
-      },
-      961: {
-        slidesPerView: 3,
-      },
-    },
-  });
 });
