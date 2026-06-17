@@ -38,6 +38,101 @@ window.addEventListener("DOMContentLoaded", () => {
   const situationCards = document.querySelectorAll(".situation-card");
   const workTimeline = document.querySelector(".work-timeline");
   const timelineSteps = document.querySelectorAll(".timeline-step");
+  const serviceDemoToggles = document.querySelectorAll(".service-demo-toggle");
+  const serviceTabs = document.querySelectorAll(".services-tab");
+
+  const closeServiceDemo = (toggle) => {
+    const content = document.getElementById(toggle.getAttribute("aria-controls"));
+
+    if (!content || toggle.getAttribute("aria-expanded") !== "true") {
+      return;
+    }
+
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.textContent = "Дивитись ще";
+
+    content.style.maxHeight = `${content.scrollHeight}px`;
+    content.offsetHeight;
+    content.classList.remove("is-open");
+    content.style.maxHeight = "0px";
+
+    window.setTimeout(() => {
+      if (toggle.getAttribute("aria-expanded") === "false") {
+        content.hidden = true;
+      }
+
+      if (window.ScrollTrigger) {
+        ScrollTrigger.refresh();
+      }
+    }, 360);
+  };
+
+  const openServiceDemo = (toggle) => {
+    const content = document.getElementById(toggle.getAttribute("aria-controls"));
+
+    if (!content) {
+      return;
+    }
+
+    serviceDemoToggles.forEach((item) => {
+      if (item !== toggle) {
+        closeServiceDemo(item);
+      }
+    });
+
+    content.hidden = false;
+    content.classList.add("is-open");
+    content.style.maxHeight = "0px";
+
+    requestAnimationFrame(() => {
+      content.style.maxHeight = `${content.scrollHeight}px`;
+
+      if (window.ScrollTrigger) {
+        ScrollTrigger.refresh();
+      }
+    });
+
+    toggle.setAttribute("aria-expanded", "true");
+    toggle.textContent = "Згорнути";
+  };
+
+  serviceDemoToggles.forEach((toggle) => {
+    const content = document.getElementById(toggle.getAttribute("aria-controls"));
+
+    if (content) {
+      content.style.maxHeight = "0px";
+    }
+
+    toggle.addEventListener("click", () => {
+      if (toggle.getAttribute("aria-expanded") === "true") {
+        closeServiceDemo(toggle);
+      } else {
+        openServiceDemo(toggle);
+      }
+    });
+  });
+
+  serviceTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const tabContainer = tab.closest(".services-tabs");
+      const tabScope = tab.closest(".services-tabs-layout") || tab.closest(".services-tabs-demo");
+      const scopedTabs = tabContainer ? tabContainer.querySelectorAll(".services-tab") : [];
+
+      scopedTabs.forEach((item) => {
+        const isActive = item === tab;
+        const panelId = item.getAttribute("aria-controls");
+        const panel = tabScope ? tabScope.querySelector(`#${panelId}`) : document.getElementById(panelId);
+
+        item.classList.toggle("is-active", isActive);
+        item.setAttribute("aria-selected", String(isActive));
+
+        if (panel) {
+          panel.hidden = !isActive;
+          panel.classList.toggle("is-active", isActive);
+        }
+      });
+    });
+  });
 
   if (!reduceMotion) {
     situationCards.forEach((card) => {
@@ -92,7 +187,7 @@ window.addEventListener("DOMContentLoaded", () => {
   if (window.gsap && window.ScrollTrigger && !reduceMotion) {
     gsap.registerPlugin(ScrollTrigger);
 
-    gsap.utils.toArray(".section, .contact").forEach((section) => {
+    gsap.utils.toArray(".section, .contact, .services-preview, .services-tabs-demo").forEach((section) => {
       gsap.from(section, {
         autoAlpha: 0,
         y: 56,
@@ -107,7 +202,9 @@ window.addEventListener("DOMContentLoaded", () => {
     });
 
     gsap.utils
-      .toArray(".situation-card, .step, .contact-item, .contact-map")
+      .toArray(
+        ".situation-card, .service-demo, .services-tab, .services-tab-panels, .step, .contact-item, .contact-map"
+      )
       .forEach((item, index) => {
         gsap.from(item, {
           autoAlpha: 0,
